@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ZombieSMP</title>
+  <style>
+    body {
+      background-color: #0b3d0b;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 100px;
+    }
+
+    /* Animovaný text ZombieSMP bez emoji */
+    .title {
+      font-size: 50px;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    .shine-text {
+      color: #00ff00; /* světle zelená */
+      background: linear-gradient(90deg, #0b3d0b 0%, #00ff00 50%, #0b3d0b 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 3s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes shine {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .box {
+      background-color: #145214;
+      padding: 20px;
+      margin: 20px auto;
+      width: 350px;
+      border-radius: 10px;
+    }
+
+    a, button {
+      color: #00ff00;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #0b3d0b;
+      border: 2px solid #00ff00;
+      padding: 10px 20px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    a:hover, button:hover {
+      background-color: #00ff00;
+      color: #0b3d0b;
+    }
+
+    button {
+      outline: none;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1 class="title">🧟 <span class="shine-text">ZombieSMP</span> 🧟</h1>
+
+  <div class="box">
+    <h2>🎮 Minecraft Server</h2>
+    <p>IP: <b id="server-ip">ZombieZBS.aternos.me</b></p>
+    <button onclick="copyIP()">Kopírovat IP</button>
+  </div>
+
+  <div class="box">
+    <h2>💬 Discord</h2>
+    <p><a href="https://discord.gg/QDeq3qxQ" target="_blank">Připoj se!</a></p>
+  </div>
+
+  <script>
+    function copyIP() {
+      const ip = document.getElementById('server-ip').innerText;
+      navigator.clipboard.writeText(ip).then(() => {
+        alert('IP adresa zkopírována: ' + ip);
+      });
+    }
+  </script>
+
+</body>
+</html>
